@@ -1,99 +1,38 @@
-# web-db-user template README
+# NEXORA Dashboard V1 — Mobile-friendly project
 
-The default new Cloud Web starter is React/Express/tRPC/Drizzle. `webdev.init_project` accepts
-`template: "web-db-user"` or `"flexible"`; use flexible for another stack or an existing Local
-worktree. Local may explicitly select web-db-user for a new empty authorized Git worktree.
-Template defaults remain editable within the same Resource; changing stacks does not require
-another initialization.
+## What is included
+- Arabic RTL React dashboard.
+- 30 free starter template definitions in `server/data/templates.json`, grouped by category, each with channel and role suggestions.
+- Discord OAuth2 login on the Express server (no separate NEXORA account).
+- Guild permission checks (server owner, Manage Server, or Administrator).
+- Template catalog endpoint and a preview endpoint that makes no Discord changes.
+- A secure server-to-server apply proxy, ready for the NEXORA bot API.
 
-## Prepared code and resources
+## Easiest way to run
+You do not need to understand the code. A Node.js host is required; this is not an Android APK and cannot run by simply opening the ZIP.
+1. Upload/extract this folder into a Node.js hosting project.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and fill the Discord application values on the host's private environment settings.
+4. In Discord Developer Portal, add the exact Redirect URL from `DISCORD_REDIRECT_URI`.
+5. Run `npm run dev` for testing, or `npm run build` then `npm run server` after configuring static hosting for the built frontend.
 
-Init copies the complete starter and installs its pinned dependencies for every resource choice.
-With database selected, it also applies the checked-in users-table migration; otherwise it
-neither fetches a database connection nor runs migrations. It does not start the dev process.
+## Environment variables
+- `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_REDIRECT_URI`: Discord OAuth application values.
+- `DISCORD_BOT_TOKEN`: bot token; server-side only.
+- `SESSION_SECRET`: long random secret; server-side only.
+- `NEXORA_API_URL`, `NEXORA_API_SECRET`: private URL and secret for the bot's API.
 
-| Selected resources | Development command | Initial publish configuration |
-| --- | --- | --- |
-| Neither | `pnpm dev:static` | `pnpm build:static` after pinned installation; upload `dist/public` |
-| Server only | `pnpm dev` | `Dockerfile` and `/api/health`; no managed database |
-| Server and database | `pnpm dev` | Same Dockerfile plus database environment and completed base migration |
+Never put bot tokens, client secrets, or API secrets in frontend code, `VITE_` variables, screenshots, or public repositories.
 
-The static dev HTTP process is not a hosted Server resource. Unused backend/helper files remain
-in the tree. The supplied persisted-user login requires both Server and database; public pages
-need neither. Init performs no Stripe setup. Application roles live in the application's
-database; the current visitor does not identify the site owner.
+## Bot API contract still required for real application
+The dashboard can display the 30 template definitions and generate a no-change preview. The actual apply proxy expects the bot to implement:
 
-Port 3000, `Dockerfile`, and `/api/health` are editable initial defaults, not values to reapply
-on attach or restart. For Local development, pass the Session port through the process environment;
-do not commit it into project files.
+`POST /api/v1/guilds/:guild_id/templates/apply`
 
-## Supplied application structure
+with `Authorization: Bearer <NEXORA_API_SECRET>` and JSON:
+`{ "templateId": "...", "requestedBy": "...", "template": { ... } }`
 
-| Area | Supplied code |
-| --- | --- |
-| Frontend | React, Tailwind, routes in `client/src/App.tsx`, reusable components in `client/src/components/` |
-| Backend | Express entry `server/_core/index.ts`, tRPC router `server/routers.ts`, request context and protected procedures under `server/_core/` |
-| Database | Drizzle MySQL schema `drizzle/schema.ts`, queries in `server/db.ts`, migrations under `drizzle/` |
-| Authentication | OAuth routes and SDK under `server/_core/`, client `useAuth` and `startLogin`; no simulated Preview login |
-| Storage/services | `server/storage.ts` and optional `_core` helpers for LLM, images, voice, maps, notifications and scheduled work; the voice helper covers `whisper-1` only, so read the Speech reference before transcription work |
-| Browser configuration | `/api/platform/config.js`: dynamic Express response, or static-build file served by Vite during static development; only named public values are exposed |
-| Deployment | `Dockerfile` builds `dist/index.js` and `dist/public/`; `node dist/index.js` honors `PORT` |
+The existing NEXORA API described in the earlier project work is read-only, so this endpoint is not present yet. Until it is implemented in the bot, the dashboard returns HTTP 501 and does not change any server. The dashboard does not claim that templates have been applied.
 
-Database-backed features connect schema, `server/db.ts`, tRPC procedures and UI. Add HTTP
-handlers for platform callbacks or other HTTP requirements; tRPC does not prohibit them.
-The supplied components do not require a dashboard layout.
-If the user explicitly requests non-Manus auth (such as custom email/password login), replace or
-remove Manus OAuth directly in all of these places:
-
-- Server: `server/_core/oauth.ts` and `server/_core/sdk.ts` (routes registered in
-  `server/_core/index.ts`); `server/_core/context.ts`, which sets `ctx.user` through
-  `sdk.authenticateRequest` on every tRPC request; `auth.me` and `auth.logout` in
-  `server/routers.ts`; `server/auth.logout.test.ts`.
-- Client: `startLogin` in `client/src/const.ts`; `client/src/main.tsx`, which sends every
-  unauthorized query or mutation to `startLogin()`; `client/src/_core/hooks/useAuth.ts`;
-  `client/src/components/DashboardLayout.tsx` and `client/src/components/ManusDialog.tsx`.
-- Schema: `users.openId` in `drizzle/schema.ts` is required and unique; change it when users no
-  longer come from Manus OAuth.
-
-## Not-found page
-
-`client/src/pages/NotFound.tsx` marks itself `noindex` and replaces the location with `/404`.
-The published gateway and the supplied production server answer `/404` with HTTP 404 while
-still serving the app, so crawlers that run JavaScript do not record a soft 404. Other unknown
-paths still get the app with 200, because the gateway does not know client routes. Render
-`<NotFound />` for unknown routes and for a missing item on a dynamic route, not an inline
-"not found" message. Keep `/404` for this page and keep the full-page `window.location.replace`;
-a router navigation sends no request, so the 404 status is lost.
-The redirect cannot be undone: the original URL is gone. Render `<NotFound />` only after the
-request has finished and the server confirmed that the item does not exist (an empty successful
-result or a tRPC `NOT_FOUND` error). While data or `useAuth().loading` is pending, show a loading
-state; for other errors show an error with retry, or the login prompt. Register routes
-unconditionally rather than by login state, so a pending auth check never falls into the
-`NotFound` catch-all.
-
-## Other commands and pinned tooling
-
-- `pnpm check`: types; `pnpm test`: application tests.
-- `pnpm build` / `pnpm start`: build / serve production assets. Hosted Publish is the ordinary
-  integration build; no per-task local Docker rehearsal is required.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new
-  migrations after intentional schema edits, following the selected Database guide.
-  Dropping and adding columns on the same table in one `drizzle-kit generate` run triggers an
-  interactive create-vs-rename prompt (which hangs behind a pipe). Avoid prompts in one shot:
-  keep existing columns or add a separate table, or split into two migrations (add first, then
-  drop); on a fresh database with no live data, you can also clear `drizzle/meta` and
-  `drizzle/*.sql` (and drop the starter `users` table and `__drizzle_migrations`) before
-  regenerating cleanly.
-- pnpm is pinned to 10.18.0; reviewed dependency build permissions live in `pnpm-workspace.yaml`.
-
-## Adding resources later
-
-Declare both feature keys explicitly. Adding Server to untouched default static configuration
-replaces the default static build declaration with the standard Dockerfile declaration.
-Custom build/deploy settings stay as written; explicit static routes retain their static build.
-Resource changes neither copy/overwrite application files nor restart the dev process.
-
-Adding database provisions its connection through the existing environment mechanism, but does
-not establish the application's schema. Inspect current schema/migrations and use `pnpm db:migrate`
-for checked-in migrations, or the Database guide's schema-change workflow after business changes.
-Init's base-migration receipt applies only to a database selected during init.
+## Production hardening still needed
+Use HTTPS, a persistent session store (not Express MemoryStore), secure cookie configuration, CSRF/Origin protection, rate limits, audit logs, and strict allow-lists for operations. Test on a private Discord test server first. Template apply must show a final confirmation and must never delete existing channels/roles by default.

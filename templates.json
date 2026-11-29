@@ -1,0 +1,922 @@
+[
+  {
+    "id": "gaming-arena",
+    "name": "Gaming Arena",
+    "category": "Gaming",
+    "emoji": "🎮",
+    "description": "سيرفر ألعاب متكامل",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الشات-العام",
+      "🎮・gaming-chat",
+      "🔎・البحث-عن-فريق",
+      "📸・اللقطات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "VIP",
+      "Gamer",
+      "Muted"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "anime-district",
+    "name": "Anime District",
+    "category": "Anime",
+    "emoji": "⛩️",
+    "description": "مجتمع أنمي ونقاشات",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・النقاش-العام",
+      "🍥・anime-chat",
+      "📚・مانجا",
+      "🎨・fan-art",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Artist",
+      "Member",
+      "Muted"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "fivem-city",
+    "name": "FiveM City",
+    "category": "FiveM",
+    "emoji": "🚘",
+    "description": "سيرفر فايف إم وتقديمات",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "📝・التقديمات",
+      "🚘・المركبات",
+      "💬・الشات",
+      "🎫・الدعم",
+      "🔊・انتظار-الدعم"
+    ],
+    "roles": [
+      "Founder",
+      "Management",
+      "Staff",
+      "Police",
+      "EMS",
+      "Citizen",
+      "Muted"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "minecraft-world",
+    "name": "Minecraft World",
+    "category": "Minecraft",
+    "emoji": "⛏️",
+    "description": "مجتمع ماينكرافت",
+    "channels": [
+      "📌・القوانين",
+      "📢・التحديثات",
+      "💬・الشات",
+      "⛏️・minecraft",
+      "🏡・البناء",
+      "🧭・البحث-عن-لاعبين",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Builder",
+      "Member",
+      "Muted"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "grand-line",
+    "name": "Grand Line",
+    "category": "One Piece",
+    "emoji": "🏴‍☠️",
+    "description": "مجتمع ون بيس",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "🏴‍☠️・one-piece",
+      "🍈・نقاش-الفواكه",
+      "🎨・fan-art",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Yonko",
+      "Admin",
+      "Moderator",
+      "Pirate",
+      "Marine",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "soul-society",
+    "name": "Soul Society",
+    "category": "Bleach",
+    "emoji": "⚔️",
+    "description": "مجتمع بليتش",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "⚔️・bleach-chat",
+      "📖・المانجا",
+      "🎨・fan-art",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Captain",
+      "Admin",
+      "Moderator",
+      "Shinigami",
+      "Arrancar",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "pixel-store",
+    "name": "Pixel Store",
+    "category": "متاجر إلكترونية",
+    "emoji": "🛒",
+    "description": "متجر رقمي وطلبات",
+    "channels": [
+      "📌・القوانين",
+      "🛍️・المنتجات",
+      "📢・العروض",
+      "🧾・طريقة-الشراء",
+      "🎫・فتح-تذكرة",
+      "⭐・التقييمات",
+      "💬・الاستفسارات"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Support",
+      "Seller",
+      "Customer"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "the-hub",
+    "name": "The Hub",
+    "category": "مجتمع عام",
+    "emoji": "🌐",
+    "description": "مجتمع عام متكامل",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الشات-العام",
+      "🤝・التعارف",
+      "📷・الميديا",
+      "💡・الاقتراحات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "VIP",
+      "Member",
+      "Muted"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "dev-station",
+    "name": "Dev Station",
+    "category": "برمجة",
+    "emoji": "💻",
+    "description": "مجتمع مطورين",
+    "channels": [
+      "📌・القوانين",
+      "📢・التحديثات",
+      "💬・الشات",
+      "💻・برمجة",
+      "❓・اسأل-مطور",
+      "🧪・مشاريعكم",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Developer",
+      "Learner",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "creative-lab",
+    "name": "Creative Lab",
+    "category": "تصميم",
+    "emoji": "🎨",
+    "description": "مجتمع المصممين",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الشات",
+      "🎨・التصميم",
+      "🖼️・معرض-الأعمال",
+      "🤝・طلبات-التصميم",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Designer",
+      "Client",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "nexora-esports",
+    "name": "NEXORA Esports",
+    "category": "Esports",
+    "emoji": "🏆",
+    "description": "فرق وبطولات",
+    "channels": [
+      "📌・القوانين",
+      "📢・البطولات",
+      "💬・الشات",
+      "🏆・نتائج-المباريات",
+      "👥・تكوين-فرق",
+      "📸・اللقطات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Tournament Staff",
+      "Team Captain",
+      "Player",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "valorant-hq",
+    "name": "Valorant HQ",
+    "category": "Gaming",
+    "emoji": "🎯",
+    "description": "مجتمع تنافسي",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "🎯・valorant",
+      "👥・lfg",
+      "📊・إحصائيات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Coach",
+      "Competitive",
+      "Player",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "roleplay-network",
+    "name": "Roleplay Network",
+    "category": "FiveM",
+    "emoji": "🚔",
+    "description": "رول بلاي وتقديمات",
+    "channels": [
+      "📌・القوانين",
+      "📢・التحديثات",
+      "📝・التقديمات",
+      "🚔・الشرطة",
+      "🚑・الإسعاف",
+      "💬・الشات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Founder",
+      "Director",
+      "Staff",
+      "Police",
+      "EMS",
+      "Civilian"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "survival-craft",
+    "name": "Survival Craft",
+    "category": "Minecraft",
+    "emoji": "🌲",
+    "description": "بقاء وتعاون",
+    "channels": [
+      "📌・القوانين",
+      "📢・إعلانات",
+      "💬・الشات",
+      "🌲・survival",
+      "🏡・صور-البناء",
+      "🧭・تعاون",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Builder",
+      "Explorer",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "otaku-club",
+    "name": "Otaku Club",
+    "category": "Anime",
+    "emoji": "🌸",
+    "description": "نادي أنمي",
+    "channels": [
+      "📌・القوانين",
+      "📢・موسم-الأنمي",
+      "💬・الشات",
+      "🌸・anime",
+      "📚・manga",
+      "🎭・نقاشات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Otaku",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "straw-hat-crew",
+    "name": "Straw Hat Crew",
+    "category": "One Piece",
+    "emoji": "☠️",
+    "description": "طاقم ون بيس",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "☠️・طاقم-القبعة",
+      "🍈・الفواكه",
+      "🗺️・نظريات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Captain",
+      "Officer",
+      "Moderator",
+      "Pirate",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "gotei-13",
+    "name": "Gotei 13",
+    "category": "Bleach",
+    "emoji": "🗡️",
+    "description": "عالم بليتش",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الشات",
+      "🗡️・gotei-13",
+      "⚡・القوى",
+      "📚・النقاش",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Head Captain",
+      "Captain",
+      "Lieutenant",
+      "Shinigami",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "digital-market",
+    "name": "Digital Market",
+    "category": "متاجر إلكترونية",
+    "emoji": "💳",
+    "description": "متجر منتجات رقمية",
+    "channels": [
+      "📌・القوانين",
+      "🛍️・الكتالوج",
+      "📢・الخصومات",
+      "💳・طرق-الدفع",
+      "🎫・الطلبات",
+      "⭐・آراء-العملاء",
+      "💬・المساعدة"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Support",
+      "Verified Seller",
+      "Buyer"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "study-chill",
+    "name": "Study & Chill",
+    "category": "مجتمع عام",
+    "emoji": "📚",
+    "description": "دراسة وتواصل",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الاستراحة",
+      "📚・المذاكرة",
+      "📝・المساعدة",
+      "🎯・الأهداف",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Tutor",
+      "Student",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "code-base",
+    "name": "Code Base",
+    "category": "برمجة",
+    "emoji": "⌨️",
+    "description": "تعلم البرمجة",
+    "channels": [
+      "📌・القوانين",
+      "📢・الموارد",
+      "💬・الشات",
+      "⌨️・javascript",
+      "🐍・python",
+      "🧩・حل-المشاكل",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Mentor",
+      "Developer",
+      "Beginner"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "designers-club",
+    "name": "Designers Club",
+    "category": "تصميم",
+    "emoji": "🖌️",
+    "description": "عرض الأعمال",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "🖌️・graphic-design",
+      "🖼️・portfolio",
+      "💡・feedback",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Pro Designer",
+      "Designer",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "pro-league",
+    "name": "Pro League",
+    "category": "Esports",
+    "emoji": "🥇",
+    "description": "دوري وفرق",
+    "channels": [
+      "📌・القوانين",
+      "📢・المباريات",
+      "💬・الشات",
+      "🥇・الترتيب",
+      "👥・الفرق",
+      "📊・النتائج",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "League Admin",
+      "Referee",
+      "Team Captain",
+      "Player",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "chill-gaming",
+    "name": "Chill Gaming",
+    "category": "Gaming",
+    "emoji": "🕹️",
+    "description": "ألعاب وفعاليات",
+    "channels": [
+      "📌・القوانين",
+      "📢・الفعاليات",
+      "💬・الشات",
+      "🕹️・gaming",
+      "👥・lfg",
+      "📷・clips",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Event Host",
+      "Gamer",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "city-life",
+    "name": "City Life",
+    "category": "FiveM",
+    "emoji": "🏙️",
+    "description": "مجتمع مدينة",
+    "channels": [
+      "📌・القوانين",
+      "📢・إعلانات المدينة",
+      "📝・التقديمات",
+      "🏙️・حياة-المدينة",
+      "🚗・المركبات",
+      "💬・الشات",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Mayor",
+      "Management",
+      "Staff",
+      "Business",
+      "Citizen"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "block-builders",
+    "name": "Block Builders",
+    "category": "Minecraft",
+    "emoji": "🧱",
+    "description": "بناء وإبداع",
+    "channels": [
+      "📌・القوانين",
+      "📢・المسابقات",
+      "💬・الشات",
+      "🧱・build-showcase",
+      "🌳・survival",
+      "🤝・team-up",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Architect",
+      "Builder",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "manga-cafe",
+    "name": "Manga Café",
+    "category": "Anime",
+    "emoji": "📖",
+    "description": "مانجا ومانهوا",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإصدارات",
+      "💬・الشات",
+      "📖・manga",
+      "🔖・التوصيات",
+      "🎨・fan-art",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Moderator",
+      "Reviewer",
+      "Reader"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "pirate-alliance",
+    "name": "Pirate Alliance",
+    "category": "One Piece",
+    "emoji": "⚓",
+    "description": "تحالف قراصنة",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "⚓・التحالف",
+      "🗺️・نظريات",
+      "🎨・تصاميم",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Fleet Admiral",
+      "Captain",
+      "Officer",
+      "Pirate",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "karakura-town",
+    "name": "Karakura Town",
+    "category": "Bleach",
+    "emoji": "🌙",
+    "description": "نقاشات وفعاليات",
+    "channels": [
+      "📌・القوانين",
+      "📢・الأخبار",
+      "💬・الشات",
+      "🌙・karakura",
+      "⚔️・المعارك",
+      "📚・المانجا",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Admin",
+      "Moderator",
+      "Soul Reaper",
+      "Fan",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "startup-space",
+    "name": "Startup Space",
+    "category": "برمجة",
+    "emoji": "🚀",
+    "description": "مشاريع تقنية",
+    "channels": [
+      "📌・القوانين",
+      "📢・الإعلانات",
+      "💬・الشات",
+      "🚀・startups",
+      "🤝・cofounders",
+      "🧠・أفكار",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "Owner",
+      "Admin",
+      "Mentor",
+      "Founder",
+      "Builder",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  },
+  {
+    "id": "nexora-community",
+    "name": "NEXORA Community",
+    "category": "مجتمع عام",
+    "emoji": "💠",
+    "description": "مجتمع شامل",
+    "channels": [
+      "📌・القوانين",
+      "📢・إعلانات-NEXORA",
+      "🆕・تحديثات-البوت",
+      "💬・الشات-العام",
+      "💡・الاقتراحات",
+      "🐛・الإبلاغ-عن-الأخطاء",
+      "🎫・الدعم"
+    ],
+    "roles": [
+      "NEXORA Team",
+      "Admin",
+      "Moderator",
+      "Tester",
+      "Community",
+      "Member"
+    ],
+    "features": [
+      "channels",
+      "roles",
+      "emojis",
+      "ticket-layout"
+    ],
+    "free": true
+  }
+]

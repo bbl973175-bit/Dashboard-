@@ -1,35 +1,23 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import Dashboard from "./pages/Dashboard";
-import Home from "./pages/Home";
-
-function Router() {
-  return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/dashboard/:section" component={Dashboard} />
-      <Route path="/404" component={NotFound} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider defaultTheme="dark">
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
-}
-
-export default App;
+import{useEffect,useMemo,useState}from"react";import{Activity,ArrowLeft,Bot,Check,ChevronLeft,Crown,Gamepad2,LayoutDashboard,Menu,MessageSquare,Plus,Search,Settings,ShieldCheck,Sparkles,Users,WandSparkles,X,Cloud}from"lucide-react";
+const cats=["الكل","Gaming","Anime","FiveM","Minecraft","One Piece","Bleach","متاجر إلكترونية","مجتمع عام","برمجة","تصميم","Esports"];
+const templates=[["Gaming Arena","Gaming","سيرفر ألعاب متكامل","🎮"],["Anime District","Anime","مجتمع أنمي ونقاشات","⛩️"],["FiveM City","FiveM","سيرفر فايف إم وتقديمات","🚘"],["Minecraft World","Minecraft","مجتمع ماينكرافت","⛏️"],["Grand Line","One Piece","مجتمع ون بيس","🏴‍☠️"],["Soul Society","Bleach","مجتمع بليتش","⚔️"],["Pixel Store","متاجر إلكترونية","متجر رقمي وطلبات","🛒"],["The Hub","مجتمع عام","مجتمع عام متكامل","🌐"],["Dev Station","برمجة","مجتمع مطورين","💻"],["Creative Lab","تصميم","مجتمع المصممين","🎨"],["NEXORA Esports","Esports","فرق وبطولات","🏆"],["Valorant HQ","Gaming","مجتمع تنافسي","🎯"],["Roleplay Network","FiveM","رول بلاي وتقديمات","🚔"],["Survival Craft","Minecraft","بقاء وتعاون","🌲"],["Otaku Club","Anime","نادي أنمي","🌸"],["Straw Hat Crew","One Piece","طاقم ون بيس","☠️"],["Gotei 13","Bleach","عالم بليتش","🗡️"],["Digital Market","متاجر إلكترونية","متجر منتجات رقمية","💳"],["Study & Chill","مجتمع عام","دراسة وتواصل","📚"],["Code Base","برمجة","تعلم البرمجة","⌨️"],["Designers Club","تصميم","عرض الأعمال","🖌️"],["Pro League","Esports","دوري وفرق","🥇"],["Chill Gaming","Gaming","ألعاب وفعاليات","🕹️"],["City Life","FiveM","مجتمع مدينة","🏙️"],["Block Builders","Minecraft","بناء وإبداع","🧱"],["Manga Café","Anime","مانجا ومانهوا","📖"],["Pirate Alliance","One Piece","تحالف قراصنة","⚓"],["Karakura Town","Bleach","نقاشات وفعاليات","🌙"],["Startup Space","برمجة","مشاريع تقنية","🚀"],["NEXORA Community","مجتمع عام","مجتمع شامل","💠"]] as const;
+type Guild={id:string,name:string,icon:string|null,owner?:boolean,permissions:string};
+export default function App(){const[tab,S]=useState("home"),[cat,C]=useState("الكل"),[q,Q]=useState(""),[data,D]=useState<any>({connected:false,guilds:[]}),[toast,T]=useState(""),[chosen,H]=useState<string|null>(null),[bot,B]=useState<boolean|null>(null),[preview,P]=useState<number|null>(null),[opts,O]=useState({channels:true,roles:true,tickets:true}),[mobile,M]=useState(false);
+useEffect(()=>{fetch("/api/session").then(r=>r.json()).then(D).catch(()=>{});},[]);
+const note=(s:string)=>{T(s);setTimeout(()=>T(""),3500)},connect=()=>location.href="/api/auth/discord";
+const list=useMemo(()=>templates.filter(t=>(cat==="الكل"||t[1]===cat)&&t.join(" ").toLowerCase().includes(q.toLowerCase())),[cat,q]);
+async function choose(g:Guild){H(g.id);try{const r=await fetch(`/api/guilds/${g.id}/status`),v=await r.json();B(v.botPresent);if(!r.ok)note(v.error)}catch{B(null)}}
+const nav=[["home","نظرة عامة",LayoutDashboard],["templates","القوالب الجاهزة",WandSparkles],["builder","الإنشاء العادي",Plus],["official","قالب NEXORA الرسمي",Crown],["updates","تحديثات القالب",Cloud],["settings","الإعدادات",Settings]] as const;
+return <div className="app"><aside className={mobile?"sidebar open":"sidebar"}><div className="brand"><div className="mark">N</div><div><b>NEXORA</b><small>SERVER CONTROL</small></div><button className="close" onClick={()=>M(false)}><X/></button></div><label>WORKSPACE</label>{nav.map(([id,n,I])=><button className={tab===id?"nav active":"nav"} onClick={()=>{S(id);M(false)}} key={id}><I size={18}/>{n}{id==="templates"&&<em>30</em>}</button>)}<div className="sidefoot"><span>● جميع الأنظمة تعمل</span><p>{data.user?.username||"زائر NEXORA"}</p></div></aside>
+<main><header><button className="hamb" onClick={()=>M(true)}><Menu/></button><div className="crumb">NEXORA <ChevronLeft size={14}/>{nav.find(x=>x[0]===tab)?.[1]}</div><div>{data.connected?<button className="btn ghost" onClick={async()=>{await fetch("/api/auth/logout",{method:"POST"});D({connected:false,guilds:[]})}}>{data.user?.username} · خروج</button>:<button className="btn primary" onClick={connect}>ربط Discord ↗</button>}</div></header>
+<div className="content"><section className="hero"><div><small>✦ NEXT GENERATION SERVER MANAGEMENT</small><h1>{tab==="home"?"تحكم بسيرفرك. بطريقتك.":nav.find(x=>x[0]===tab)?.[1]}</h1><p>كل أدوات إدارة مجتمعك في مكان واحد، من القوالب الجاهزة إلى إعدادات البوت.</p></div><div className="orb">N</div></section>
+{tab==="home"&&<><div className="connect"><div className="boticon"><Bot/></div><div><b>{data.connected?"اختر سيرفرك للبدء":"ابدأ بربط Discord"}</b><p>لا تحتاج إلى حساب NEXORA منفصل. نستخدم تفويض Discord لعرض السيرفرات والتحقق من الصلاحيات.</p></div><button className="btn primary" onClick={connect}>{data.connected?"تحديث السيرفرات":"ربط Discord"} <ArrowLeft size={15}/></button></div>{data.connected&&<div className="panel"><h3>السيرفرات التي تديرها</h3><div className="guilds">{data.guilds.filter((g:Guild)=>g.owner||(BigInt(g.permissions||"0")&0x20n)!==0n||(BigInt(g.permissions||"0")&0x8n)!==0n).map((g:Guild)=><button onClick={()=>choose(g)} className="guild">{g.icon?<img src={`https://cdn.discordapp.com/icons/${g.id}/${g.icon}.png`}/>:<b>{g.name[0]}</b>}<span>{g.name}</span><ArrowLeft size={15}/></button>)}</div></div>}<div className="stats"><div><b>30</b><span>قالباً مجانياً بالبداية</span></div><div><b>11</b><span>تصنيفاً</span></div><div><b>02</b><span>طرق إعداد</span></div><div><b>01</b><span>قالب NEXORA خاص</span></div></div><h2>ابدأ من هنا</h2><div className="tiles"><button onClick={()=>S("templates")}><WandSparkles/><b>القوالب الجاهزة</b><p>30 قالباً لمختلف أنواع المجتمعات.</p></button><button onClick={()=>S("builder")}><Plus/><b>الإنشاء العادي</b><p>رومات ورتب وتكتات حسب اختيارك.</p></button><button onClick={()=>S("official")}><Crown/><b>قالب NEXORA الرسمي</b><p>خاص بسيرفرك وتحديثاته المستقبلية.</p></button></div></>}
+{tab==="templates"&&<><div className="rowhead"><div><h2>مكتبة القوالب <small>30</small></h2><p>جميع القوالب مجانية في الإطلاق.</p></div><div className="search"><Search/><input placeholder="ابحث عن قالب" value={q} onChange={e=>Q(e.target.value)}/></div></div><div className="filters">{cats.map(c=><button className={cat===c?"sel":""} onClick={()=>C(c)}>{c}</button>)}</div><div className="cards">{list.map(t=><article><div className="art"><b>{t[3]}</b><span>FREE TEMPLATE</span></div><div className="cardbody"><small>{t[1]} <i>مجاني</i></small><h3>{t[0]}</h3><p>{t[2]}</p><button className="btn ghost full" onClick={()=>P(templates.findIndex(x=>x[0]===t[0]))}>معاينة القالب ←</button></div></article>)}</div></>}
+{tab==="builder"&&<><h2>الإنشاء العادي</h2><p>اختر العناصر التي تريد تجهيزها في سيرفرك.</p><div className="panel options">{Object.entries({channels:"إنشاء الرومات",roles:"إنشاء الرتب",tickets:"نظام التذاكر"}).map(([k,v])=><label><span>{v}</span><input type="checkbox" checked={opts[k as keyof typeof opts]} onChange={e=>O({...opts,[k]:e.target.checked})}/></label>)}<button className="btn primary" onClick={()=>note("هذه معاينة للاختيارات. تنفيذ Discord يحتاج ربط API البوت.")}>متابعة الإعداد</button></div></>}
+{tab==="official"&&<><div className="official"><div className="mark">N</div><div><small>PRIVATE SERVER BLUEPRINT</small><h2>NEXORA Official</h2><p>قالبك الخاص: القوانين، الشات، الدعم، تحديثات البوت، المميزات القادمة وسجل التطوير.</p></div></div><div className="two"><div className="panel"><h3>القنوات المقترحة</h3>{["📌・القوانين","📢・الإعلانات","🆕・تحديثات-البوت","🗺️・خارطة-الطريق","💬・الشات-العام","💡・الاقتراحات","🐛・الإبلاغ-عن-الأخطاء","🎫・الدعم-والتذاكر","🤖・أوامر-نيكسورا","🔒・الإدارة"].map(x=><p>▤ {x}</p>)}</div><div className="panel"><h3>الرتب المقترحة</h3>{["Founder","Management","Moderator","Tester","Community","Bot Updates"].map(x=><p>● {x}</p>)}</div></div><div className="panel"><h3>التحديثات بموافقتك</h3><p>عند إضافة ميزة جديدة، يعرض الموقع القنوات والرسائل المقترحة، ثم توافق قبل التطبيق.</p><div className="notice"><ShieldCheck/> لن تُحذف قنوات أو تتغير صلاحيات حساسة دون موافقتك.</div><button className="btn primary" onClick={()=>note("سيتم ربط تطبيق التحديثات في مرحلة API البوت.")}>معاينة التحديثات</button></div></>}
+{tab==="updates"&&<div className="panel"><h2>مركز تحديثات NEXORA</h2><p>ستظهر هنا التغييرات المقترحة وسجل الإصدارات. لن يطبق أي تغيير دون موافقتك.</p><div className="empty"><Cloud/><b>لا توجد تحديثات منشورة حالياً</b></div></div>}
+{tab==="settings"&&<div className="panel"><h2>إعدادات الاتصال</h2><p>لا يوجد حساب منفصل للموقع. ربط Discord يستخدم فقط للتحقق من هويتك وسيرفراتك وصلاحياتك.</p></div>}
+<footer>© 2026 NEXORA · SECURE SERVER CONTROL</footer></div></main>
+{preview!==null&&<div className="shade" onClick={()=>P(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="x" onClick={()=>P(null)}>×</button><div className="emoji">{templates[preview][3]}</div><small>{templates[preview][1]} · FREE</small><h2>{templates[preview][0]}</h2><p>{templates[preview][2]}</p><div className="notice"><ShieldCheck/> ستتم معاينة التغييرات قبل تطبيقها.</div><button className="btn primary full" onClick={()=>{P(null);note("تم اختيار القالب للمعاينة. يلزم ربط API البوت للتطبيق.")}}>اختيار القالب</button></div></div>}
+{chosen&&<div className="shade" onClick={()=>H(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="x" onClick={()=>H(null)}>×</button><h2>حالة ربط البوت</h2><p>{bot===null?"جارٍ التحقق":bot?"بوت NEXORA موجود في السيرفر":"بوت NEXORA غير موجود في السيرفر"}</p><button className="btn primary" onClick={()=>H(null)}>حسناً</button></div></div>}
+{toast&&<div className="toast"><Check size={16}/>{toast}</div>}</div>}
