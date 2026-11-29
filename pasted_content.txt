@@ -1,0 +1,129 @@
+NEXORA AI SERVER — Website & Dashboard
+
+Build a professional, modern, responsive website and dashboard for NEXORA AI SERVER, an advanced AI-powered Discord server management bot.
+
+1. Brand Identity
+
+- Brand name: NEXORA
+- Product: NEXORA AI SERVER
+- Style: Premium, futuristic, clean, professional.
+- Primary colors: Dark navy, black, electric blue, and subtle cyan.
+- Use smooth animations, glowing blue accents, glassmorphism, and modern typography.
+- Create a unique NEXORA logo and consistent visual identity.
+
+2. Landing Page
+
+Create an impressive homepage containing:
+
+- Hero section with the title: "Your Discord Server. Smarter."
+- Subtitle explaining how NEXORA automates and manages Discord servers.
+- Buttons: "Add to Discord", "Open Dashboard", and "Explore Features".
+- Animated dashboard preview.
+- Features section.
+- Security and reliability section.
+- FAQ section.
+- Footer with Discord, Support, and Terms links.
+
+3. Discord Login
+
+- Implement Discord OAuth2 authentication.
+- Add a "Login with Discord" button.
+- Display the user's Discord avatar, username, and account information.
+- Securely manage sessions on the backend.
+- Never expose bot tokens, API secrets, or OAuth client secrets in frontend code.
+
+4. Dashboard
+
+Build a professional dashboard with a sidebar containing:
+
+- Overview
+- My Servers
+- Server Settings
+- Moderation
+- Welcome System
+- Tickets
+- Auto Moderation
+- Protection
+- Suggestions
+- AI Assistant
+- Logs
+- Bot Settings
+
+5. Server Management
+
+- Display Discord servers where the logged-in user has permission to manage them.
+- Show server icon, name, and member count when available.
+- Allow selecting a server.
+- Show the bot's connection status.
+- Show which features are enabled.
+- Display clear messages when the bot is not installed or the user lacks permissions.
+
+6. AI Features
+
+Create an AI assistant interface that can:
+
+- Answer questions about server management.
+- Help configure server settings.
+- Explain bot features.
+- Provide moderation assistance.
+- Generate server setup suggestions.
+
+Do not pretend AI actions have been executed unless the backend confirms success.
+
+7. Bot Management
+
+Create functional controls for:
+
+- Welcome messages.
+- Ticket configuration.
+- Moderation settings.
+- Auto moderation.
+- Anti-spam protection.
+- Suggestions system.
+- Logging channels.
+- Automatic role assignment.
+
+Every setting must be connected to the backend API. Include save buttons, loading states, validation, and success/error messages.
+
+8. Technology
+
+- Frontend: React or Next.js.
+- Styling: Tailwind CSS.
+- Backend: Python FastAPI.
+- Database: PostgreSQL or SQLite for development.
+- Discord integration: Discord OAuth2 and Discord Bot API.
+- Connect the website to the existing NEXORA bot API.
+
+9. API Integration
+
+The website must communicate with the NEXORA backend through secure server-side API requests.
+
+Important:
+
+- The existing API currently supports health checks and reading server information.
+- Do not invent endpoints that do not exist.
+- Build the frontend so future management endpoints can be connected.
+- Clearly identify features that are not yet connected.
+- Keep API secrets on the backend only.
+- Validate Discord user permissions before allowing server changes.
+
+10. Responsive Design
+
+- Fully responsive on Android, iPhone, tablet, and desktop.
+- Mobile sidebar should become a clean navigation drawer.
+- Large readable buttons and touch-friendly controls.
+- Fast loading and smooth transitions.
+
+11. Important Requirements
+
+- All navigation links must work.
+- All buttons must have real actions.
+- Do not create fake statistics or fake server data.
+- Use realistic loading, empty, error, and success states.
+- Support Arabic and English with a language switcher.
+- Arabic must use proper RTL layout.
+- Keep the interface clean and professional.
+
+Final Goal
+
+Deliver a complete, polished NEXORA website with a public landing page, secure Discord login, and a functional dashboard connected to the existing NEXORA AI SERVER backend. Build it in stages and clearly separate working features from features awaiting backend integration.

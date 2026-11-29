@@ -1,0 +1,8 @@
+{
+  "routes": [
+    { "path": "/", "title": "NEXORA AI SERVER" },
+    { "path": "/dashboard", "title": "NEXORA Dashboard" },
+    { "path": "/dashboard/:section", "title": "NEXORA Dashboard Section" },
+    { "path": "/404", "title": "Not Found" }
+  ]
+}
